@@ -1,5 +1,3 @@
-# Runfile Command Reference
-
 **(TODO: to be completed)**
 
 ## Program Details
