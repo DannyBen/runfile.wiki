@@ -118,16 +118,55 @@ Example:
 
 ### say
 
-Prints a message to screen, with support for color markers and 
+Print a message to screen, with support for color markers and 
 partial strings.
+
+End the string with a space to force the cursor to stay at the same
+line (otherwise, a newline is added).
+
+Examples:
+
+```ruby
+say "Hello world"
+say "!txtgrn!I am green"
+say "Legen... wait for it... "
+say "dary"
+```
 
 ### resay
 
-Erase the current output line and print a new message.
+Erase the current output line and print a new message. Should be 
+called only after a space terminated call to `say` to ensure the 
+cursor is at the same line.
+
+Examples:
+
+```ruby
+say "Downloading... "
+resay "Downloaded"
+```
 
 ### call
 
 Call another action.
 
-Example: `call "theme watch --all"`
+Example: 
+
+	call "theme watch --all"
+
+### word_wrap
+
+If you wish to print a string and make it wrap automatically based
+on the width of the terminal, use `word_wrap`.
+
+The function is also sensitive to any leading spaces. These will be
+preserved in any wrapped line, so it is easy to print indented long 
+strings.
+
+Examples:
+
+```ruby
+say word_wrap("one two three four", 10)
+say word_wrap("   one two three four", 10)
+```
 
