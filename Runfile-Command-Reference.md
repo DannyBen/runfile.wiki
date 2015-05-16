@@ -38,7 +38,6 @@ Define the one line application help message
 
 	summary "My new application"
 
-
 ### version
 
 > Optional command
@@ -48,7 +47,6 @@ Specify a verion string for yoru program
 #### Example: 
 
 	version "0.1.0"
-
 
 
 Define Program Actions
@@ -140,9 +138,16 @@ Call without parameter to revert back to the global namespace.
 
 	command "html"
 
+See Also: [Namespace Example](https://github.com/DannyBen/runfile/blob/master/examples/f_namespace/Runfile)
 
 In-Action Functions
 ----------------------------------------------------------------------
+
+All these commands can be used inside your `:action` blocks.
+With the exception of the `call` command, which is Runfile-specific, 
+all other commands are actually provided by the 
+[Colsole gem](https://github.com/DannyBen/colsole) which is already 
+bundled with Runfile.
 
 ### say
 
@@ -174,14 +179,6 @@ say "Downloading... "
 resay "Downloaded"
 ```
 
-### call
-
-Call another action.
-
-#### Example: 
-
-	call "theme watch --all"
-
 ### word_wrap
 
 If you wish to print a string and make it wrap automatically based
@@ -198,3 +195,14 @@ say word_wrap("one two three four", 10)
 say word_wrap("   one two three four", 10)
 ```
 
+### call
+
+Call another action. This command accepts a single string argument
+which should include the command as if you type it in the command 
+prompt (only without the `run` prefix).
+
+#### Example: 
+
+	call "theme watch --all"
+
+See Also: [Cross Call Example](https://github.com/DannyBen/runfile/blob/master/examples/i_crosscall/Runfile)
