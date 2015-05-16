@@ -1,6 +1,32 @@
-**(TODO: to be completed)**
 
-## Program Details
+**Runfile is ruby**. You can write any ruby code in it as usual.
+
+> **Tip:** To create an initial Runfile, go to a folder that does not 
+> contain one already, and execute `run make`.
+
+Runfile provides several commands to help you define your program 
+and a handful of utility functions to make writing beautiful 
+command line applications a breeze.
+
+A simple Runfile looks like this ( [more examples](https://github.com/DannyBen/runfile/tree/master/examples) ):
+
+```ruby
+usage  "greet <name>"
+help   "Say hello to <name>"
+action :greet do |args|
+	say "Hello #{args['<name>']}" 
+end
+```
+
+The commands are divided to three categories:
+
+1. Commands to specify information about the program
+2. Commands to define program actions
+3. Commands that can be executed in an action
+
+
+Define Program Details
+----------------------------------------------------------------------
 
 ### summary
 
@@ -8,9 +34,10 @@
 
 Define the one line application help message 
 
-Example:
+#### Example:
 
 	summary "My new application"
+
 
 ### version
 
@@ -18,12 +45,14 @@ Example:
 
 Specify a verion string for yoru program
 
-Example: 
+#### Example: 
 
 	version "0.1.0"
 
 
-## Action Definition
+
+Define Program Actions
+----------------------------------------------------------------------
 
 ### usage
 
@@ -32,7 +61,7 @@ Example:
 Specify the usage pattern of the following `action`.
 This string is expected to be in any format recognized by docopt.
 
-Examples:
+#### Examples:
 
 	usage "command" # optional in this case
 	usage "greet <name>"
@@ -46,7 +75,7 @@ Specify the help message for the following action.
 This is the message that will be displaye when you execute 
 `run --help`
 
-Example: 
+#### Example: 
 
 	help "Command help message"
 
@@ -58,7 +87,7 @@ Specify the help information for any of the option flags.
 Also note that this is the place where you can specify that
 a certain flag also has a short version.
 
-Example: 
+#### Example: 
 	
 	option "-l --long", "Option help message"
 
@@ -69,7 +98,7 @@ Example:
 
 Define the actual action block that will be called.
 
-Examples:
+#### Examples:
 
 If you do not need to process any arguments:
 
@@ -107,12 +136,13 @@ This is a way to create sub commands.
 
 Call without parameter to revert back to the global namespace.
 
-Example: 
+#### Example: 
 
 	command "html"
 
 
-## Global Functions
+In-Action Functions
+----------------------------------------------------------------------
 
 ### say
 
@@ -122,7 +152,7 @@ partial strings.
 End the string with a space to force the cursor to stay at the same
 line (otherwise, a newline is added).
 
-Examples:
+#### Examples:
 
 ```ruby
 say "Hello world"
@@ -137,7 +167,7 @@ Erase the current output line and print a new message. Should be
 called only after a space terminated call to `say` to ensure the 
 cursor is at the same line.
 
-Examples:
+#### Examples:
 
 ```ruby
 say "Downloading... "
@@ -148,7 +178,7 @@ resay "Downloaded"
 
 Call another action.
 
-Example: 
+#### Example: 
 
 	call "theme watch --all"
 
@@ -161,7 +191,7 @@ The function is also sensitive to any leading spaces. These will be
 preserved in any wrapped line, so it is easy to print indented long 
 strings.
 
-Examples:
+#### Examples:
 
 ```ruby
 say word_wrap("one two three four", 10)
