@@ -140,6 +140,14 @@ Call without parameter to revert back to the global namespace.
 
 See Also: [Namespace Example](https://github.com/DannyBen/runfile/blob/master/examples/f_namespace/Runfile)
 
+### endcommand
+
+> Optional command
+
+Alias of `command`. Intended as a syntactic sugar so that you can end
+a `command 'namespace'` with `endcommand` instead of an empty 
+`command`.
+
 In-Action Functions
 ----------------------------------------------------------------------
 
