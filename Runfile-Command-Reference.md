@@ -28,11 +28,22 @@ The commands are divided to three categories:
 Define Program Details
 ----------------------------------------------------------------------
 
+### name
+
+> Optional command
+
+Define the title of the application.
+
+#### Example:
+
+	name "RoadRunner"
+
+
 ### summary
 
 > Optional command
 
-Define the one line application help message 
+Define the one line application help message.
 
 #### Example:
 
@@ -42,7 +53,7 @@ Define the one line application help message
 
 > Optional command
 
-Specify a verion string for yoru program
+Specify a verion string for your program.
 
 #### Example: 
 
