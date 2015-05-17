@@ -9,11 +9,11 @@ or anywhere in the PATH.
 
 When you execute `run`, this is the lookup order:
 
-* If there is a file named **Runfile** in the current directory, use 
+* If there is a file called __Runfile__ in the current directory, use 
   it.
 * If not, search the current directory and all directories in the 
-  PATH for ***.runfile**.
-* If any ***.runfile**s were found, the `run` command will show a list
+  PATH for __*.runfile__.
+* If any __*.runfiles__ were found, the `run` command will show a list
   of all of them.
 
 Using a project Runfile
@@ -54,7 +54,7 @@ Using a Named Runfile
 
 	$ run
 	Runfile engine v0.2.5
-	Did you mean 'run greet' (/your/project/tmp/greet.runfile)
+	Did you mean 'run greet' (/your/project/greet.runfile)
 
 	$ run greet
 	Usage:
@@ -68,6 +68,6 @@ Using a Named Runfile
 
 	$ run
 	Runfile engine v0.2.5
-	Did you mean 'run greet' (/your/project/tmp/greet.runfile)
+	Did you mean 'run greet' (/your/project/greet.runfile)
 	Did you mean 'run hello' (/usr/local/bin/hello.runfile)
 
