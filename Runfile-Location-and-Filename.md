@@ -22,7 +22,7 @@ Using a project Runfile
 	$ cd /your/project
 
 	$ run make
-	Runfile Created.
+	Runfile created.
 
 	$ run
 	Usage:
