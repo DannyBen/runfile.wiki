@@ -163,6 +163,7 @@ In-Action Functions
 ----------------------------------------------------------------------
 
 All these commands can be used inside your `:action` blocks.
+
 With the exception of the `call` command, which is Runfile-specific, 
 all other commands are actually provided by the 
 [Colsole gem](https://github.com/DannyBen/colsole) which is already 
