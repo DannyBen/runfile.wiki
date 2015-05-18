@@ -70,11 +70,20 @@ Define Program Actions
 Specify the usage pattern of the following `action`.
 This string is expected to be in any format recognized by docopt.
 
+In some cases ( [compact usage example](https://github.com/DannyBen/runfile/blob/master/examples/l_compact_usage/Runfile) ) 
+you may want to force-disable the usage text for the following action. 
+Simply use `usage false`. 
+
 #### Examples:
 
 	usage "command" # optional in this case
 	usage "greet <name>"
 	usage "run [--fast --slow]"
+	usage false
+
+
+
+
 
 ### help
 
