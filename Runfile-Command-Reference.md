@@ -34,7 +34,7 @@ Define Program Details
 
 Define the title of the application.
 
-#### Example:
+##### Example:
 
 	name "RoadRunner"
 
@@ -45,7 +45,7 @@ Define the title of the application.
 
 Define the one line application help message.
 
-#### Example:
+##### Example:
 
 	summary "My new application"
 
@@ -55,7 +55,7 @@ Define the one line application help message.
 
 Specify a verion string for your program.
 
-#### Example: 
+##### Example: 
 
 	version "0.1.0"
 
@@ -74,7 +74,7 @@ In some cases ( [compact usage example](https://github.com/DannyBen/runfile/blob
 you may want to force-disable the usage text for the following action. 
 Simply use `usage false`. 
 
-#### Examples:
+##### Examples:
 
 	usage "command" # optional in this case
 	usage "greet <name>"
@@ -93,7 +93,7 @@ Specify the help message for the following action.
 This is the message that will be displaye when you execute 
 `run --help`
 
-#### Example: 
+##### Example: 
 
 	help "Command help message"
 
@@ -105,7 +105,7 @@ Specify the help information for any of the option flags.
 Also note that this is the place where you can specify that
 a certain flag also has a short version.
 
-#### Example: 
+##### Example: 
 	
 	option "-l --long", "Option help message"
 
@@ -116,7 +116,7 @@ a certain flag also has a short version.
 
 Define the actual action block that will be called.
 
-#### Examples:
+##### Examples:
 
 If you do not need to process any arguments:
 
@@ -154,7 +154,7 @@ This is a way to create sub commands.
 
 Call without parameter to revert back to the global namespace.
 
-#### Example: 
+##### Example: 
 
 	command "html"
 
@@ -186,7 +186,7 @@ partial strings.
 End the string with a space to force the cursor to stay at the same
 line (otherwise, a newline is added).
 
-#### Examples:
+##### Examples:
 
 ```ruby
 say "Hello world"
@@ -201,7 +201,7 @@ Erase the current output line and print a new message. Should be
 called only after a space terminated call to `say` to ensure the 
 cursor is at the same line.
 
-#### Examples:
+##### Examples:
 
 ```ruby
 say "Downloading... "
@@ -217,7 +217,7 @@ The function is also sensitive to any leading spaces. These will be
 preserved in any wrapped line, so it is easy to print indented long 
 strings.
 
-#### Examples:
+##### Examples:
 
 ```ruby
 say word_wrap("one two three four", 10)
@@ -230,7 +230,7 @@ Call another action. This command accepts a single string argument
 which should include the command as if you type it in the command 
 prompt (only without the `run` prefix).
 
-#### Example: 
+##### Example: 
 
 	call "theme watch --all"
 
