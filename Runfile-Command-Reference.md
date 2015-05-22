@@ -39,7 +39,7 @@ The commands are divided to three categories:
 * [In Action Functions](#in-action-functions)
 	* [say string](#say-string)
 	* [resay string](#resay-string)
-	* [word_wrap string, [length]](#word_wrap-string-length)
+	* [word_wrap string [,length]](#word_wrap-string-length)
 	* [call string](#call-string)
 	
 
@@ -216,7 +216,7 @@ say "Downloading... "
 resay "Downloaded"
 ```
 
-### `word_wrap <string>, [<length>]`
+### `word_wrap <string> [, <length>]`
 
 If you wish to print a string and make it wrap automatically based
 on the width of the terminal, use `word_wrap`.
