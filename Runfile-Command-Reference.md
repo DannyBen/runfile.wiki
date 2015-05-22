@@ -39,7 +39,7 @@ The commands are divided to three categories:
 * [In Action Functions](#in-action-functions)
 	* [say string](#say-string)
 	* [resay string](#resay-string)
-	* [word_wrap string [, length]](#word_wrap-string-length)
+	* [word_wrap string [, length]](#word_wrap-string--length)
 	* [call string](#call-string)
 	
 
