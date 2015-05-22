@@ -26,12 +26,22 @@ The commands are divided to three categories:
 
 ----
 
-[[TOC]]
-
 * [Define Program Details](#define-program-details)
 	* [name <string>](#name-string)
 	* [summary <string>](#summary-string)
-	* [summary <string>](#summary-string)
+	* [version <string>](#version-string)
+* [Define Program Actions](#define-program-actions)
+	* [usage <string>](#usage-string)
+	* [help <string>](#help-string)
+	* [option <string>, <description>](#option-string-description)
+	* [command <string>](#command-description)
+	* [endcommand](#endcommand)
+* [In Action Functions](#in-action-functions)
+	* [say <string>](#say-string)
+	* [resay <string>](#resay-string)
+	* [word_wrap <string>, [length]](#word_wrap-string-length)
+	* [call <string>](#call-string)
+	
 
 ----
 
@@ -55,7 +65,7 @@ This command is optional.
 __Example:__ `summary "My new application"`
 
 
-### `version`
+### `version <string>`
 
 Specify a verion string for your program.  
 This command is optional.
