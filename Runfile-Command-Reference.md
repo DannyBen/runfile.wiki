@@ -27,20 +27,20 @@ The commands are divided to three categories:
 ----
 
 * [Define Program Details](#define-program-details)
-	* [name <string>](#name-string)
-	* [summary <string>](#summary-string)
-	* [version <string>](#version-string)
+	* [name string](#name-string)
+	* [summary string](#summary-string)
+	* [version string](#version-string)
 * [Define Program Actions](#define-program-actions)
-	* [usage <string>](#usage-string)
-	* [help <string>](#help-string)
-	* [option <string>, <description>](#option-string-description)
-	* [command <string>](#command-description)
+	* [usage string](#usage-string)
+	* [help string](#help-string)
+	* [option string, description](#option-string-description)
+	* [command string](#command-description)
 	* [endcommand](#endcommand)
 * [In Action Functions](#in-action-functions)
-	* [say <string>](#say-string)
-	* [resay <string>](#resay-string)
-	* [word_wrap <string>, [length]](#word_wrap-string-length)
-	* [call <string>](#call-string)
+	* [say string](#say-string)
+	* [resay string](#resay-string)
+	* [word_wrap string, [length]](#word_wrap-string-length)
+	* [call string](#call-string)
 	
 
 ----
