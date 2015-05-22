@@ -28,44 +28,34 @@ The commands are divided to three categories:
 Define Program Details
 ----------------------------------------------------------------------
 
-### name
+### `name <string>`
 
-> Optional command
+Define the title of the application.  
+This command is optional.
 
-Define the title of the application.
-
-##### Example:
-
-	name "RoadRunner"
+__Example:__ `name "RoadRunner"`
 
 
-### summary
+### `summary <string>`
 
-> Optional command
+Define the one line application help message.  
+This command is optional.
 
-Define the one line application help message.
+__Example:__ `summary "My new application"`
 
-##### Example:
 
-	summary "My new application"
+### `version`
 
-### version
+Specify a verion string for your program.  
+This command is optional.
 
-> Optional command
-
-Specify a verion string for your program.
-
-##### Example: 
-
-	version "0.1.0"
+__Example:__ `version "0.1.0"`
 
 
 Define Program Actions
 ----------------------------------------------------------------------
 
-### usage
-
-> Optional command if the action does not have any arguments.
+### `usage <string>`
 
 Specify the usage pattern of the following `action`.
 This string is expected to be in any format recognized by docopt.
@@ -74,78 +64,72 @@ In some cases ( [compact usage example](https://github.com/DannyBen/runfile/blob
 you may want to force-disable the usage text for the following action. 
 Simply use `usage false`. 
 
-##### Examples:
+This command is optional if the action does not have any arguments.
 
-	usage "command" # optional in this case
-	usage "greet <name>"
-	usage "run [--fast --slow]"
-	usage false
+__Examples:__
+
+	usage "command" 			 # The next action (:command) has no 
+	                             # arguments (optional in this case)
+
+	usage "greet <name>"         # The next action (:greet) has one
+	                             # require argument, called 'name'
+
+	usage "run [--fast --slow]"  # The next action (:run) has two 
+	                             # optional flags.
+	
+	usage false                  # Disable usage pattern for the next 
+	                             # action.
 
 
-
-
-
-### help
-
-> Optional command
+### `help <string>`
 
 Specify the help message for the following action.
 This is the message that will be displaye when you execute 
 `run --help`
 
-##### Example: 
+This command is optional.
 
-	help "Command help message"
+__Example:__ `help "Greet the user with a colorful 'Hello!'"`
 
-### option
 
-> Optional command unless the `usage` pattern may be ambiguous. 
+### `option <string>, <description>`
 
 Specify the help information for any of the option flags.
 Also note that this is the place where you can specify that
 a certain flag also has a short version.
 
-##### Example: 
-	
-	option "-l --long", "Option help message"
+This command is optional unless the `usage` pattern may be ambiguous. 
+
+__Example:__ `option "-c --color", "Show message with a color"`
 
 
-### action
+### `action :<name> { <block> }`
 
-> This command is required
+Define the actual action block that will be called.  
+This command is required
 
-Define the actual action block that will be called.
+__Examples:__
 
-##### Examples:
-
-If you do not need to process any arguments:
 
 ```ruby
+# If you do not need to process any arguments:
 action :command do 
 	# your code here
 end
-```
 
-if you want to handle arguments defined in `usage`:
-
-```ruby
+# if you want to handle arguments defined in `usage`:
 action :command do |args|
 	# your code here
 	# access any argument with arg['--flagname'] or arg['<arg>']
 end
-```
 
-If you wish to use commands with hyphen, simply use single quotes:
-
-```ruby
+# If you wish to use commands with hyphen, simply use single quotes:
 action :'drink-bear' do 
 	# your code here
 end
 ```
 
-### command
-
-> Optional command
+### `command <string>`
 
 The `command` command lets you define a namespace. Once you use this
 command, any subsequent action will be associated with this namespace.
@@ -154,19 +138,21 @@ This is a way to create sub commands.
 
 Call without parameter to revert back to the global namespace.
 
-##### Example: 
+This command is optional.
 
-	command "html"
+__Example:__ `command "html"`
 
 See Also: [Namespace Example](https://github.com/DannyBen/runfile/blob/master/examples/f_namespace/Runfile)
 
-### endcommand
 
-> Optional command
+### `endcommand`
 
 Alias of `command`. Intended as a syntactic sugar so that you can end
 a `command 'namespace'` with `endcommand` instead of an empty 
 `command`.
+
+This command is optional.
+
 
 In-Action Functions
 ----------------------------------------------------------------------
@@ -178,7 +164,7 @@ all other commands are actually provided by the
 [Colsole gem](https://github.com/DannyBen/colsole) which is already 
 bundled with Runfile.
 
-### say
+### `say <string>`
 
 Print a message to screen, with support for color markers and 
 partial strings.
@@ -186,7 +172,7 @@ partial strings.
 End the string with a space to force the cursor to stay at the same
 line (otherwise, a newline is added).
 
-##### Examples:
+__Examples:__
 
 ```ruby
 say "Hello world"
@@ -195,20 +181,21 @@ say "Legen... wait for it... "
 say "dary"
 ```
 
-### resay
+### `resay <string>`
 
 Erase the current output line and print a new message. Should be 
 called only after a space terminated call to `say` to ensure the 
 cursor is at the same line.
 
-##### Examples:
+
+__Examples:__
 
 ```ruby
 say "Downloading... "
 resay "Downloaded"
 ```
 
-### word_wrap
+### `word_wrap <string>, [<length>]`
 
 If you wish to print a string and make it wrap automatically based
 on the width of the terminal, use `word_wrap`.
@@ -217,21 +204,20 @@ The function is also sensitive to any leading spaces. These will be
 preserved in any wrapped line, so it is easy to print indented long 
 strings.
 
-##### Examples:
+__Examples:__
 
 ```ruby
 say word_wrap("one two three four", 10)
 say word_wrap("   one two three four", 10)
+say word_wrap "Some long line ... that ends here"
 ```
 
-### call
+### `call <string>`
 
 Call another action. This command accepts a single string argument
 which should include the command as if you type it in the command 
 prompt (only without the `run` prefix).
 
-##### Example: 
-
-	call "theme watch --all"
+__Example:__ `call "theme watch --all"`
 
 See Also: [Cross Call Example](https://github.com/DannyBen/runfile/blob/master/examples/i_crosscall/Runfile)
