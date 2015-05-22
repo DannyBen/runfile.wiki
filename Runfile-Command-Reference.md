@@ -24,6 +24,17 @@ The commands are divided to three categories:
 2. Commands to define program actions
 3. Commands that can be executed in an action
 
+----
+
+[[TOC]]
+
+* [Define Program Details](#define-program-details)
+	* [name <string>](#name-string)
+	* [summary <string>](#summary-string)
+	* [summary <string>](#summary-string)
+
+----
+
 
 Define Program Details
 ----------------------------------------------------------------------
