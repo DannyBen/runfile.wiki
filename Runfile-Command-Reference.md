@@ -105,7 +105,7 @@ __Examples:__
 ### `help <string>`
 
 Specify the help message for the following action.
-This is the message that will be displaye when you execute 
+This is the message that will be displayed when you execute 
 `run --help`
 
 This command is optional.
