@@ -40,7 +40,7 @@ Using a project Runfile
 	help   "Help line for command"
 	option "-f --flag", "Help text for option"
 	action :command do |args|
-	        say "Command running..."
+	  say "Command running..."
 	end
 
 
@@ -53,8 +53,12 @@ Using a Named Runfile
 	greet.runfile created.
 
 	$ run
-	Runfile engine v0.2.5
-	Did you mean 'run greet' (/your/project/greet.runfile)
+	Runfile engine v0.3.0
+
+	Tip:  Type 'run make' or 'run make name' to create a runfile.
+	      Place named.runfiles anywhere in the PATH for global access.
+
+	  run greet ........................ /path/to/greet.runfile
 
 	$ run greet
 	Usage:
@@ -63,11 +67,15 @@ Using a Named Runfile
 
 	$ cd /usr/local/bin    # or anywhere in the path you can write to
 
-	$ run make hello
-	hello.runfile created.
+	$ run make hotdog
+	hotdog.runfile created.
 
 	$ run
-	Runfile engine v0.2.5
-	Did you mean 'run greet' (/your/project/greet.runfile)
-	Did you mean 'run hello' (/usr/local/bin/hello.runfile)
+	Runfile engine v0.3.0
+
+	Tip:  Type 'run make' or 'run make name' to create a runfile.
+	      Place named.runfiles anywhere in the PATH for global access.
+
+	  run greet ........................ /path/to/greet.runfile
+	  run hotdog ....................... /path/to/hotdog.runfile
 
