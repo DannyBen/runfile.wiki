@@ -2,19 +2,21 @@ Runfile is designed to help you create both project specific command
 line tools, and system wide command line applications.
 
 **Project Runfiles** are simply named **Runfile** and can only be 
-accessed in the same directory.
+accessed in the same directory the live in.
 
-**Named Runfiles (*.runfile)** can exist either in the current directory
-or anywhere in the PATH.
+**Named Runfiles (*.runfile)** can exist in several places:
+
+* In the current directory
+* In ~/runfile
+* In /etc/runfile
+* Anywhere in the PATH.
 
 When you execute `run`, this is the lookup order:
 
-* If there is a file called __Runfile__ in the current directory, use 
-  it.
-* If not, search the current directory and all directories in the 
-  PATH for __*.runfile__.
-* If any __*.runfiles__ were found, the `run` command will show a list
-  of all of them.
+* If there is a file called __Runfile__ in the current directory, 
+  we will use  it.
+* If not, search for __*.runfiles__ in the runfile search directories.
+* If any were found, the `run` command will show a list of all of them.
 
 Using a project Runfile
 ----------------------------------------------------------------------
@@ -53,7 +55,7 @@ Using a Named Runfile
 	greet.runfile created.
 
 	$ run
-	Runfile engine v0.3.0
+	Runfile engine v0.3.2
 
 	Tip:  Type 'run make' or 'run make name' to create a runfile.
 	      Place named.runfiles anywhere in the PATH for global access.
@@ -71,10 +73,10 @@ Using a Named Runfile
 	hotdog.runfile created.
 
 	$ run
-	Runfile engine v0.3.0
+	Runfile engine v0.3.2
 
-	Tip:  Type 'run make' or 'run make name' to create a runfile.
-	      Place named.runfiles anywhere in the PATH for global access.
+	Tip: Type 'run make' or 'run make name' to create a runfile.
+	For global access, place named.runfiles in ~/runfile/ or in /etc/runfile/ or anywhere in the PATH.
 
 	  run greet ........................ /path/to/greet.runfile
 	  run hotdog ....................... /path/to/hotdog.runfile
