@@ -9,14 +9,14 @@ accessed in the same directory the live in.
 * In the current directory
 * In ~/runfile
 * In /etc/runfile
-* Anywhere in the PATH.
+* Anywhere in the PATH
 
-When you execute `run`, this is the lookup order:
+When you execute `run`, this is what happens:
 
 * If there is a file called __Runfile__ in the current directory, 
   we will use  it.
 * If not, search for __*.runfiles__ in the runfile search directories.
-* If any were found, the `run` command will show a list of all of them.
+* If any were found, show a list of all of them.
 
 Using a project Runfile
 ----------------------------------------------------------------------
@@ -57,8 +57,8 @@ Using a Named Runfile
 	$ run
 	Runfile engine v0.3.2
 
-	Tip:  Type 'run make' or 'run make name' to create a runfile.
-	      Place named.runfiles anywhere in the PATH for global access.
+	Tip: Type 'run make' or 'run make name' to create a runfile.
+	For global access, place named.runfiles in ~/runfile/ or in /etc/runfile/ or anywhere in the PATH.
 
 	  run greet ........................ /path/to/greet.runfile
 
