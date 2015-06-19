@@ -114,7 +114,7 @@ Familiar right? Good. Familiar is good.
 
 See the full [Runfile Command Reference](https://github.com/DannyBen/runfile/wiki/Runfile-Command-Reference) 
 (it is short and not at all scary) or learn more about [Runfile 
-Locations and Filenames](https://github.com/DannyBen/runfile/wiki/Runfile-Location-and-Filename)
+Locations and Filenames](https://github.com/DannyBen/runfile/wiki/Runfile-Location-and-Filename).
 
 
 [eg]: https://github.com/DannyBen/runfile/tree/master/examples
