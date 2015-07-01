@@ -33,7 +33,7 @@ The commands are divided to three categories:
 * [Define Program Actions](#define-program-actions)
 	* [usage string](#usage-string)
 	* [help string](#help-string)
-	* [option string, description [, label]](#option-string-description)
+	* [option string, description [, label]](#option-string-description--label)
 	* [command string](#command-string)
 	* [endcommand](#endcommand)
 * [In Action Functions](#in-action-functions)
