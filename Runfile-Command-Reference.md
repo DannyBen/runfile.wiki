@@ -127,7 +127,10 @@ See Also: [Options Label Example](https://github.com/DannyBen/runfile/blob/maste
 
 This command is optional unless the `usage` pattern may be ambiguous. 
 
-__Example:__ `option "-c --color", "Show message with a color"`
+__Examples:__
+
+	option "-c --color", "Show message with a color"
+	option "--force", "Force delete", "Delete Options"
 
 
 ### `action :<name> { <block> }`
