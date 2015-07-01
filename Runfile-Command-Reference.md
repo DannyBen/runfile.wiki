@@ -113,11 +113,17 @@ This command is optional.
 __Example:__ `help "Greet the user with a colorful 'Hello!'"`
 
 
-### `option <string>, <description>`
+### `option <string>, <description> [, <label>]`
 
 Specify the help information for any of the option flags.
-Also note that this is the place where you can specify that
-a certain flag also has a short version.
+This is the place where you can specify that a certain flag also has 
+a short version.
+
+Normally, the help message for all options appear under the `Options:`
+caption. If you provide the third `<label>` argument, it will appear 
+under a different caption.
+
+See Also: [Options Label Example](https://github.com/DannyBen/runfile/blob/master/examples/o_options_label/Runfile)
 
 This command is optional unless the `usage` pattern may be ambiguous. 
 
