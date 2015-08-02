@@ -34,6 +34,7 @@ The commands are divided to three categories:
 	* [usage string](#usage-string)
 	* [help string](#help-string)
 	* [option string, description [, label]](#option-string-description--label)
+	* [action string [, alias] block](#action-string--alias--block)
 	* [command string](#command-string)
 	* [endcommand](#endcommand)
 * [In Action Functions](#in-action-functions)
@@ -133,7 +134,7 @@ __Examples:__
 	option "--force", "Force delete", "Delete Options"
 
 
-### `action :<name> { <block> }`
+### `action :<name> [, :<alias>] { <block> }`
 
 Define the actual action block that will be called.  
 This command is required
@@ -157,7 +158,13 @@ end
 action :'drink-bear' do 
 	# your code here
 end
+
+# To define an alias (shortcut) to a command, use:
+action :command, :c do 
+	# your code here
+end
 ```
+See Also: [Alias Example](https://github.com/DannyBen/runfile/blob/master/examples/p_alias/Runfile)
 
 ### `command <string>`
 
