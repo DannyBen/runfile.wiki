@@ -34,7 +34,7 @@ The commands are divided to three categories:
 	* [usage string](#usage-string)
 	* [help string](#help-string)
 	* [option string, description [, label]](#option-string-description--label)
-	* [action string [, alias] block](#action-string--alias--block)
+	* [action name [, alias] block](#action-name--alias--block-)
 	* [command string](#command-string)
 	* [endcommand](#endcommand)
 * [In Action Functions](#in-action-functions)
