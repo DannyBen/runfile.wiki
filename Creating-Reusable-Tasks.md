@@ -16,7 +16,7 @@ module MyCommonTasks
 
 		command "make"
 
-		usage  "cake [--chocolate | --cheese]"
+		usage  "cake [--chocolate|--cheese]"
 		help   "Make some cake"
 		action :cake do |args|
 			say "Making a cake..."
@@ -71,10 +71,10 @@ Running `run` will now show both the embedded and local tasks:
 ```
 $ run
 Usage:
-  run make cake [--chocolate | --cheese]
+  run make cake [--chocolate|--cheese]
   run make faces
   run hello [<name> --color]
-  run ( -h | --help | --version )
+  run (-h|--help|--version)
 ```
 
 ## Packing reusable tasks as a gem

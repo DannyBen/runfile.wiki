@@ -29,7 +29,7 @@ Using a project Runfile
 	$ run
 	Usage:
 	  run command <arg> [--flag]
-	  run (-h | --help | --version)
+	  run (-h|--help|--version)
 
 	$ run command hello
 	Command running...
@@ -66,7 +66,7 @@ Using a Named Runfile
 	$ run greet
 	Usage:
 	  run greet command <arg> [--flag]
-	  run (-h | --help | --version)
+	  run (-h|--help|--version)
 
 	$ cd /usr/local/bin    # or anywhere in the path you can write to
 

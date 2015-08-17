@@ -31,7 +31,7 @@ If everything went well, you should now see:
 ```
 Usage:
   run command <arg> [--flag]
-  run (-h | --help | --version)
+  run (-h|--help|--version)
 ```
 Take a look at the [examples][eg], or the 
 [Runfile Command Reference][ref]
@@ -90,7 +90,7 @@ Runfile 0.0.0
 
 Usage:
   run greet <name> [--long --color]
-  run (-h | --help | --version)
+  run (-h|--help|--version)
 
 Commands:
   greet <name> [--long --color]
