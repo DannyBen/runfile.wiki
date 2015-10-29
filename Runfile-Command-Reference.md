@@ -155,7 +155,7 @@ action :command do |args|
 end
 
 # If you wish to use commands with hyphen, simply use single quotes:
-action :'drink-bear' do 
+action :'drink-beer' do 
 	# your code here
 end
 
