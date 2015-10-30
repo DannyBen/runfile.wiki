@@ -9,7 +9,6 @@ accessed in the same directory they live in.
 - `*.runfile` in the current folder or sub folders
 - `~/runfile/**/*.runfile`
 - `/etc/runfile/**/*.runfile`
-- `*.runfile` anywhere in the PATH (or sub folders)
 
 When you execute `run`, this is what happens:
 
