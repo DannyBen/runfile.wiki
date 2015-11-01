@@ -6,9 +6,9 @@ accessed in the same directory they live in.
 
 **Named Runfiles (*.runfile)** can exist in several places:
 
-- `*.runfile` in the current folder or sub folders
-- `~/runfile/**/*.runfile`
-- `/etc/runfile/**/*.runfile`
+- `*.runfile` in the current folder
+- `*.runfile` in `~/runfile` and its sub directories
+- `*.runfile` in `/etc/runfile` and its sub directories
 
 When you execute `run`, this is what happens:
 
@@ -17,7 +17,6 @@ When you execute `run`, this is what happens:
 - If not, search for __*.runfiles__ in the runfile search directories and 
   subdirectories.
 - If one or more were found, show a list of all of them.
-
 
 
 
@@ -48,6 +47,7 @@ When you execute `run`, this is what happens:
 	end
 
 
+
 ## Using a Named Runfile ##
 
 	$ cd /your/project
@@ -69,7 +69,7 @@ When you execute `run`, this is what happens:
 	  run greet command <arg> [--flag]
 	  run greet (-h|--help|--version)
 
-	$ cd /usr/local/bin    # or anywhere in the path you can write to
+	$ cd ~/runfile    # or /etc/runfile
 
 	$ run make hotdog
 	hotdog.runfile created.
@@ -87,7 +87,7 @@ When you execute `run`, this is what happens:
 
 ## Ignoring the local Runfile ##
 
-In case you using both local Runfiles and global named runfiles, you may find
+In case you are using both local Runfiles and global named runfiles, you may find
 yourself in a situation where you are trying to run a named runfile from a 
 folder that contains a local Runfile.
 
@@ -98,3 +98,5 @@ To overcome this issue, **use `run!` instead of `run`**.
 
 The `run!` command will ignore the local Runfile and only look for 
 named runfiles.
+
+
