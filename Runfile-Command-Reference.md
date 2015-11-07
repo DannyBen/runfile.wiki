@@ -34,6 +34,7 @@ The commands are divided to three categories:
 	* [usage string](#usage-string)
 	* [help string](#help-string)
 	* [option string, description [, label]](#option-string-description--label)
+	* [example string](#example-string)
 	* [action name [, alias] block](#action-name--alias--block-)
 	* [command string](#command-string)
 	* [endcommand](#endcommand)
@@ -132,6 +133,23 @@ __Examples:__
 
 	option "-c --color", "Show message with a color"
 	option "--force", "Force delete", "Delete Options"
+
+
+### `example string`
+
+Add an example command to general help information. 
+When adding an example section, the command `run --help` will show an 
+`Examples:` section at the end of the help text, with all added examples.
+
+You do not need to include the `run` or `run runfile_name` at the beginning
+of your example text, it is done automatically.
+
+This command is optional.
+
+__Examples:__
+
+	example "copy source.txt dest.txt --force"
+	example "copy source.txt --here"
 
 
 ### `action :<name> [, :<alias>] { <block> }`
