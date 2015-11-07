@@ -137,8 +137,8 @@ __Examples:__
 
 ### `example string`
 
-Add an example command to general help information. 
-When adding an example section, the command `run --help` will show an 
+Add an example command to the general help information. 
+When adding an example, the command `run --help` will show an 
 `Examples:` section at the end of the help text, with all added examples.
 
 You do not need to include the `run` or `run runfile_name` at the beginning
