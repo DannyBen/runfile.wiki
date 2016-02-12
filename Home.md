@@ -1,4 +1,4 @@
-Welcome to the Runfile wiki!
+## Contents
 
 * [[Introduction]]
 * [[Runfile Command Reference]]  
