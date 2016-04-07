@@ -9,6 +9,7 @@ accessed in the same directory they live in.
 - `*.runfile` in the current folder
 - `*.runfile` in `~/runfile` and its sub directories
 - `*.runfile` in `/etc/runfile` and its sub directories
+- `*.runfile` in any custom folder
 
 When you execute `run`, this is what happens:
 
@@ -20,7 +21,8 @@ When you execute `run`, this is what happens:
 
 
 
-## Using a project Runfile ##
+Using a project Runfile
+--------------------------------------------------
 
 	$ cd /your/project
 
@@ -48,7 +50,8 @@ When you execute `run`, this is what happens:
 
 
 
-## Using a Named Runfile ##
+Using Named Runfiles
+--------------------------------------------------
 
 	$ cd /your/project
 
@@ -85,7 +88,29 @@ When you execute `run`, this is what happens:
 	  run hotdog ....................... /path/to/file
 
 
-## Ignoring the local Runfile ##
+Custom Location for Named Runfiles
+--------------------------------------------------
+
+For more advanced uses, you can define multiple Runfiles per project.
+
+This can be handy if you have a large set of commands and wish to 
+separate them to multiple files.
+
+Simply create a `.runfile` settings file in your project, and use it
+to specify the location of the folder containing your runfiles.
+
+```yaml
+# in .runfile
+---
+folder: lib/commands
+```
+
+Now, whenever you execute `run`, we will look for `lib/commands/*.runfile`
+files and you can execute any of them like any other named runfile.
+
+
+Ignoring the local Runfile
+--------------------------------------------------
 
 In case you are using both local Runfiles and global named runfiles, you may find
 yourself in a situation where you are trying to run a named runfile from a 
