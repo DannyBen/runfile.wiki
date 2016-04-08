@@ -15,6 +15,9 @@ When you execute `run`, this is what happens:
 
 - If there is a file called __Runfile__ in the current directory, 
   we will use it.
+- If there is a file called __.runfile__ in the current folder, we will
+  use it as a configuration file to tell us where the runfiles are. 
+  (See [Custom Location](#custom-location-for-named-runfiles) below).
 - If not, search for __*.runfiles__ in the runfile search directories and 
   subdirectories.
 - If one or more were found, show a list of all of them.
