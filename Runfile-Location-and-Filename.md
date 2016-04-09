@@ -111,6 +111,18 @@ folder: lib/commands
 Now, whenever you execute `run`, we will look for `lib/commands/*.runfile`
 files and you can execute any of them like any other named runfile.
 
+You can also preload a "helper" file before executing any of your 
+runfiles:
+
+```yaml
+# in .runfile
+---
+folder: lib/commands
+helper: lib/runfile_helper.rb
+```
+
+See Also: [Settings example](https://github.com/DannyBen/runfile/tree/master/examples/s_settings)
+
 
 Ignoring the local Runfile
 --------------------------------------------------
