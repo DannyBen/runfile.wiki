@@ -252,6 +252,17 @@ say "Downloading... "
 resay "Downloaded"
 ```
 
+### `say_status <status>, <message> [, <color>]`
+
+Print a message to screen, with a colored status tag.
+
+__Examples:__
+
+```ruby
+say_status :success, "Task completed"
+say_status :error, "Task failed", :txtred
+```
+
 ### `word_wrap <string> [, <length>]`
 
 If you wish to print a string and make it wrap automatically based
