@@ -41,7 +41,7 @@ The commands are divided to three categories:
 * [In Action Functions](#in-action-functions)
 	* [say string](#say-string)
 	* [resay string](#resay-string)
-	* [say_status status, message, [, color]](#say_status-status-message-color)
+	* [say_status status, message, [, color]](#say_status-status-message--color)
 	* [word_wrap string [, length]](#word_wrap-string--length)
 	* [call string](#call-string)
 	
