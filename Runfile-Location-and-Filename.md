@@ -112,13 +112,15 @@ Now, whenever you execute `run`, we will look for `lib/commands/*.runfile`
 files and you can execute any of them like any other named runfile.
 
 You can also preload a "helper" file before executing any of your 
-runfiles:
+runfiles, and configure a message that will be shown before the list
+of files:
 
 ```yaml
 # in .runfile
 ---
 folder: lib/commands
 helper: lib/runfile_helper.rb
+intro:  'My Runfile'
 ```
 
 See Also: [Settings example](https://github.com/DannyBen/runfile/tree/master/examples/s_settings)
