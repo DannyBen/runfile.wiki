@@ -108,22 +108,11 @@ to specify the location of the folder containing your runfiles.
 folder: lib/commands
 ```
 
-Now, whenever you execute `run`, we will look for `lib/commands/*.runfile`
-files and you can execute any of them like any other named runfile.
+This settings file supports several more options, like auto-loading a
+helper file, and creating command shortcuts.
 
-You can also preload a "helper" file before executing any of your 
-runfiles, and configure a message that will be shown before the list
-of files:
-
-```yaml
-# in .runfile
----
-folder: lib/commands
-helper: lib/runfile_helper.rb
-intro:  'My Runfile'
-```
-
-See Also: [Settings example](https://github.com/DannyBen/runfile/tree/master/examples/s_settings)
+Read more in the [Multiple Project Runfiles][1] page, or see the 
+[Settings Example][2]
 
 
 Ignoring the local Runfile
@@ -142,3 +131,5 @@ The `run!` command will ignore the local Runfile and only look for
 named runfiles.
 
 
+[1]: https://github.com/DannyBen/runfile/wiki/Multiple-Project-Runfiles
+[2]: https://github.com/DannyBen/runfile/tree/master/examples/s_settings
