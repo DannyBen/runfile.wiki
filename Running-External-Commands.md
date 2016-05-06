@@ -53,14 +53,37 @@ after_run do |command|
 end
 ```
 
-## Define a folder for PID files
+## Configuration
+
+You can configure several aspects of `Runfile::Exec`.
+
+Configuration can be done in one of two ways. Either use the direct 
+syntax: `Exec.option = value`, or provide a block:
+
+```ruby
+Exec.setup do |config|
+  config.option = value
+end
+```
+
+Add the configuration anywhere in your Runfile (either inside an
+action or outside, at the beginning of the file).
+
+### `pid_dir` - configure folder for PID files
 
 PID files are stored in the working directory by default.
-To change the location, add this anywhere in your Runfile (either inside an
-action or outside, at the beginning of the file):
 
 ```ruby
 Exec.pid_dir = './tmp/pids'
+```
+
+### `quiet` - run without echoing the command
+
+By default, calls to `run` will show the command before running it.
+Set `quiet` to true to change that.
+
+```ruby
+Exec.quiet = true
 ```
 
 ## Example
