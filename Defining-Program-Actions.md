@@ -4,6 +4,8 @@
 
 ## Cheatsheet
 
+# --- Action Definition
+
 ```ruby
 usage   "server [--background]"
 help    "Start the server, optionally in the background"
@@ -12,6 +14,8 @@ example "server -b"
 action  :server do |args|
 	# ... action code here
 end
+
+# --- Command Prefix
 
 command 'prefix'
 
