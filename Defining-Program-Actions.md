@@ -4,9 +4,9 @@
 
 ## Cheatsheet
 
+```ruby
 # --- Action Definition
 
-```ruby
 usage   "server [--background]"
 help    "Start the server, optionally in the background"
 option  "-b --background", "Start in the background"
