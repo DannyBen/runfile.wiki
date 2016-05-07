@@ -21,7 +21,7 @@ action :greet do |args|
 end
 ```
 
-The commands are divided to three categories:
+-----
 
 #### [[Defining Program Details]]  
 
