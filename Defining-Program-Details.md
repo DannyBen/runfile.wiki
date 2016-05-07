@@ -1,3 +1,9 @@
+```ruby
+name    'My Utilities'
+summary 'Utilities for my Rails'
+version '0.1.0'
+```
+
 ### `name <string>`
 
 Define the title of the application.  
