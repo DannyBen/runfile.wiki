@@ -1,8 +1,12 @@
+## Quick Reference
+
 ```ruby
 name    'My Utilities'
 summary 'Utilities for my Rails'
 version '0.1.0'
 ```
+
+## Detailed Reference
 
 ### `name <string>`
 
