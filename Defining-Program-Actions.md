@@ -2,6 +2,32 @@
 
 -----
 
+## Cheatsheet
+
+```ruby
+usage   "server [--background]"
+help    "Start the server, optionally in the background"
+option  "-b --background", "Start in the background"
+example "server -b"
+action  :server do |args|
+	# ... action code here
+end
+
+command 'prefix'
+
+# all actions here will be prefixed by 'prefix'
+
+action :anything do
+	# ...
+end
+
+encdommand
+```
+
+-----
+
+## Reference
+
 ### `usage <string>`
 
 Specify the usage pattern of the following `action`.
