@@ -37,3 +37,8 @@ Commands to define program actions
 Commands that can be executed in any action to print colorful, indented
 messages to the console.
 
+#### [[Misc Commands]]
+
+Additional commands you can use in your action blocks.
+
+
