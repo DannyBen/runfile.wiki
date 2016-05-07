@@ -1,4 +1,4 @@
-&#25C4; [[Runfile Command Reference]]
+◄ [[Runfile Command Reference]]
 
 ## Cheatsheet
 
