@@ -8,6 +8,8 @@ version '0.1.0'
 
 -----
 
+## Reference
+
 ### `name <string>`
 
 Define the title of the application.  
