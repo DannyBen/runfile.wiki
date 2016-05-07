@@ -2,10 +2,26 @@
 
 -----
 
+## Cheatsheet
+
+```ruby
+say 'anything'
+say '!txtred!anything in red'
+say 'only one !txtred!word!txtrst! in red'
+resay 'go back to the beginning of the line'
+say_status :download, 'Download in progress'
+say_status :download, 'Download in progress', :txtblu
+word_wrap '  Indent a potentially wrapping line by two spaces'
+say word_wrap '  Indent a potentially wrapping line by two spaces and say it'
+```
+
+-----
+
+## Reference
+
 All these commands can be used inside your `:action` blocks.
 
-With the exception of the `call` command, which is Runfile-specific, 
-all other commands are actually provided by the 
+These commands are provided by the 
 [Colsole gem](https://github.com/DannyBen/colsole) which is already 
 bundled with Runfile.
 
@@ -68,12 +84,3 @@ say word_wrap("   one two three four", 10)
 say word_wrap "Some long line ... that ends here"
 ```
 
-### `call <string>`
-
-Call another action. This command accepts a single string argument
-which should include the command as if you type it in the command 
-prompt (only without the `run` prefix).
-
-__Example:__ `call "theme watch --all"`
-
-See Also: [Cross Call Example](https://github.com/DannyBen/runfile/blob/master/examples/i_crosscall/Runfile)

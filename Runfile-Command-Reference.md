@@ -32,9 +32,8 @@ version.
 
 Commands to define program actions
 
-#### [[In Action Utility Functions]]
+#### [[Output Commands]]
 
-Commands that can be executed in an action. This includes commands that
-help you display nice colorful messages and commands to run external 
-programs easily.
+Commands that can be executed in any action to print colorful, indented
+messages to the console.
 
