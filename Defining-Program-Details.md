@@ -1,5 +1,7 @@
 ◄ Back to [[Runfile Command Reference]]
 
+-----
+
 ## Cheatsheet
 
 ```ruby
