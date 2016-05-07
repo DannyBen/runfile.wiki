@@ -1,55 +1,133 @@
 ◄ Back to [[Runfile Command Reference]]
 
-Runfile also comes with additional commands to help you run external commands
-in the foreground or background in an easy and natural way.
+-----
 
-These commands are provided by the `Runfile::Exec` module and are not added 
-to your Runfile automatically.
-
-## Including the Commands
-
-Simply add `Runfile::Exec` to your Runfile:
+## Cheatsheet
 
 ```ruby
-include Runfile::Exec
 
-name    "My Runfile"
-summary "My nicer Runfile summary"
-# ... the rest of the file
+# --- Running commands and services
+
+run 'pwd'
+run! 'pwd' # and exit
+run_bg 'rails server'
+run_bg 'rails server', log: 'my.log', pid: 'myserver'
+stop_bg 'myserver'
+
+# --- Before / After run hooks
+
+before_run do |command|
+  command.gsub /^(rails|rake|cucumber)/, "bin/\\1"
+end
+
+after_run do |command|
+  puts "Finished #{command}"
+end
+
+# --- Configuration
+
+Runfile.setup do |config|
+  config.pid_dir = 'tmp/pid'
+  config.quiet   = true
+end
+
+# or...
+
+Runfile.pid_dir = 'tmp'
+
 ```
 
-## Commands
+-----
 
-Now you can use any of these commands in your Runfile actions:
+## Reference
+
+### `run <string>`
+
+Print and run a command. Wait until it is done and continue.
+This is executed using `system`. If `Runfile.quiet` is true, it will
+not echo the command to the console.
+
+__Example:__
 
 ```ruby
-# Print and run a command. Wait until it is done and continue.
-run 'pwd'
+run "rails server -b* -p3000"
+```
 
-# Print and run a command. Wait until it is done and exit.
-run! 'pwd'
 
-# Run a command in the background
+### `run! <string>`
+
+Print and run a command, then exit. This is executed using `exec`.
+If `Runfile.quiet` is true, it will not echo the command to the console.
+
+__Examples:__
+
+```ruby
+run! "rails server -b* -p3000"
+puts "this message will never be shown"
+```
+
+### `run_bg <string> [, options]`
+
+Run a command in the background, which you can later stop with `stop_bg`. 
+
+Available options are:
+
+- `pid` - provide a string that will be used to name the PID file. 
+  This is the string you will later use in `stop_bg`. All PID files will
+  be stored in the working directory, or in `Runfile.pid_dir`.
+- `log` - provide a filename that will be used to log the output.
+
+__Examples:__
+
+```ruby
 run_bg 'some/long-running/process'
-
-# Run a command in the background, log to a log file and save the process 
-# ID in a pid file for later reference
 run_bg 'some/long-running/process', log: 'my.log', pid: 'daemon'
+```
 
-# Stop a command started with 'run_bg'. Provide the name of he pid file you 
-# used in 'run_bg'
-stop_bg 'daemon'
+### `stop_bg <string>`
 
-# Intercept each call before executed. Can be used to modify the command, run
-# something before it, or cancel it altogether.
-# Your block receives the command as argument, and should return a command to
-# run or false to stop execution.
+Stop a command started with 'run_bg'. Provide the name of he pid file you 
+used in 'run_bg'
+
+__Example:__
+
+```ruby
+stop_bg 'server'
+```
+
+### `before_run {...}`
+
+Intercept each call before executed. Can be used to modify the command, 
+run something before it, or cancel it altogether.
+
+Your block receives the command as argument, and should return a command 
+to run or false to stop execution.
+
+__Examples:__
+
+```ruby
+# Prefix the command with "bin/" if it is rails, rake or cucumber
 before_run do |command|
   cmd.gsub /^(rails|rake|cucumber)/, "bin/\\1"
 end
 
-# Intercept each call before it exits. Note this is only useful with `run` and
-# `run_bg` but not with `run!` which exits after execution.
+# Abort the command execution based on the value of an environment 
+# variable
+before_run do |command|
+  ENV['PREVENT_EXECUTION'] ? false : command
+end
+```
+
+
+### `after_run {...}`
+
+Intercept each call before it exits. Note this is only useful with `run` 
+and `run_bg` but not with `run!` which exits immediately after execution.
+
+
+__Examples:__
+
+```ruby
 after_run do |command|
   puts "Finished #{command}"
 end
@@ -57,13 +135,13 @@ end
 
 ## Configuration
 
-You can configure several aspects of `Runfile::Exec`.
+You can configure several aspects of how these commands behave.
 
 Configuration can be done in one of two ways. Either use the direct 
-syntax: `Exec.option = value`, or provide a block:
+syntax: `Runfile.option = value`, or provide a block:
 
 ```ruby
-Exec.setup do |config|
+Runfile.setup do |config|
   config.option = value
 end
 ```
@@ -84,14 +162,16 @@ Exec.pid_dir = './tmp/pids'
 By default, calls to `run` will show the command before running it.
 Set `quiet` to true to change that.
 
+__Example:__
+
 ```ruby
-Exec.quiet = true
+Runfile.quiet = true
 ```
 
 ## Example
 
-See this [example file] sample usage or this [feature file] to get an idea of
-what is possible with this extension.
+See this [example file] sample usage or this [feature file] to get an 
+idea of what is possible with this extension.
 
 
 [example file]: https://github.com/DannyBen/runfile/blob/master/examples/r_exec/Runfile
