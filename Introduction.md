@@ -27,7 +27,7 @@ play with [one of the examples][eg]
 
 1. Install Runfile - execute `gem install runfile`
 2. Make sure it is installed - execute `run`
-3. Create a template Runfile - execute `run make`
+3. Create a template Runfile - execute `run new`
 4. Execute your shiny new program - execute `run`
 
 If everything went well, you should now see:

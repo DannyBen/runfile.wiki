@@ -33,7 +33,7 @@ Using a project Runfile
 
 	$ cd /your/project
 
-	$ run make
+	$ run new
 	Runfile created.
 
 	$ run
@@ -62,13 +62,13 @@ Using Named Runfiles
 
 	$ cd /your/project
 
-	$ run make greet
+	$ run new greet
 	greet.runfile created.
 
 	$ run
-	Runfile engine v0.4.0
+	Runfile engine v0.7.0
 
-	Tip: Type 'run make' or 'run make name' to create a runfile.
+	Tip: Type 'run new' or 'run new name' to create a runfile.
 	For global access, place named.runfiles in ~/runfile/ or in /etc/runfile/ or 
 	anywhere in the PATH.
 
@@ -81,13 +81,13 @@ Using Named Runfiles
 
 	$ cd ~/runfile    # or /etc/runfile
 
-	$ run make hotdog
+	$ run new hotdog
 	hotdog.runfile created.
 
 	$ run
 	Runfile engine v0.4.0
 
-	Tip: Type 'run make' or 'run make name' to create a runfile.
+	Tip: Type 'run new' or 'run new name' to create a runfile.
 	For global access, place named.runfiles in ~/runfile/ or in /etc/runfile/ or 
 	anywhere in the PATH.
 

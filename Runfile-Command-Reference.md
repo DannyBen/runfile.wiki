@@ -5,7 +5,7 @@
 **Runfile is ruby**. You can write any ruby code in it as usual.
 
 > **Tip:** To create an initial Runfile, go to a folder that does not 
-> contain one already, and execute `run make`.
+> contain one already, and execute `run new`.
 
 Runfile provides several commands to help you define your program 
 and a handful of utility functions to make writing beautiful 
