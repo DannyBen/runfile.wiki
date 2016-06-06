@@ -154,7 +154,7 @@ action or outside, at the beginning of the file).
 PID files are stored in the working directory by default.
 
 ```ruby
-Exec.pid_dir = './tmp/pids'
+Runfile.pid_dir = './tmp/pids'
 ```
 
 ### `quiet` - run without echoing the command
