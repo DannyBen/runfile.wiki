@@ -17,7 +17,7 @@ A simple Runfile looks like this ( [more examples](https://github.com/DannyBen/r
 usage  "greet <name>"
 help   "Say hello to <name>"
 action :greet do |args|
-	say "Hello #{args['<name>']}" 
+  say "Hello #{args['<name>']}" 
 end
 ```
 

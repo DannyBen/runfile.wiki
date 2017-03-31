@@ -5,7 +5,7 @@
 ## Cheatsheet
 
 ```ruby
-name    'My Utilities'
+title   'My Utilities'
 summary 'Utilities for my Rails'
 version '0.1.0'
 ```
@@ -14,12 +14,12 @@ version '0.1.0'
 
 ## Reference
 
-### `name <string>`
+### `title <string>`
 
 Define the title of the application.  
 This command is optional.
 
-__Example:__ `name "RoadRunner"`
+__Example:__ `title "RoadRunner"`
 
 
 ### `summary <string>`

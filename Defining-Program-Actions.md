@@ -12,7 +12,7 @@ help    "Start the server, optionally in the background"
 option  "-b --background", "Start in the background"
 example "server -b"
 action  :server do |args|
-	# ... action code here
+  # ... action code here
 end
 
 # --- Command Prefix
@@ -22,7 +22,7 @@ command 'prefix'
 # all actions here will be prefixed by 'prefix'
 
 action :anything do
-	# ...
+  # ...
 end
 
 encdommand
@@ -45,17 +45,17 @@ This command is optional if the action does not have any arguments.
 
 __Examples:__
 
-	usage "command" 			 # The next action (:command) has no 
-	                             # arguments (optional in this case)
+  usage "command"        # The next action (:command) has no 
+                               # arguments (optional in this case)
 
-	usage "greet <name>"         # The next action (:greet) has one
-	                             # require argument, called 'name'
+  usage "greet <name>"         # The next action (:greet) has one
+                               # require argument, called 'name'
 
-	usage "run [--fast --slow]"  # The next action (:run) has two 
-	                             # optional flags.
-	
-	usage false                  # Disable usage pattern for the next 
-	                             # action.
+  usage "run [--fast --slow]"  # The next action (:run) has two 
+                               # optional flags.
+  
+  usage false                  # Disable usage pattern for the next 
+                               # action.
 
 
 ### `help <string>`
@@ -85,8 +85,8 @@ This command is optional unless the `usage` pattern may be ambiguous.
 
 __Examples:__
 
-	option "-c --color", "Show message with a color"
-	option "--force", "Force delete", "Delete Options"
+  option "-c --color", "Show message with a color"
+  option "--force", "Force delete", "Delete Options"
 
 
 ### `example string`
@@ -104,8 +104,8 @@ This command is optional.
 
 __Examples:__
 
-	example "copy source.txt dest.txt --force"
-	example "copy source.txt --here"
+  example "copy source.txt dest.txt --force"
+  example "copy source.txt --here"
 
 
 ### `action :<name> [, :<alias>] { <block> }`
@@ -119,23 +119,23 @@ __Examples:__
 ```ruby
 # If you do not need to process any arguments:
 action :command do 
-	# your code here
+  # your code here
 end
 
 # if you want to handle arguments defined in `usage`:
 action :command do |args|
-	# your code here
-	# access any argument with arg['--flagname'] or arg['<arg>']
+  # your code here
+  # access any argument with arg['--flagname'] or arg['<arg>']
 end
 
 # If you wish to use commands with hyphen, simply use single quotes:
 action :'drink-beer' do 
-	# your code here
+  # your code here
 end
 
 # To define an alias (shortcut) to a command, use:
 action :command, :c do 
-	# your code here
+  # your code here
 end
 ```
 See Also: [Alias Example](https://github.com/DannyBen/runfile/blob/master/examples/p_alias/Runfile)

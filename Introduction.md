@@ -53,16 +53,16 @@ required/optional parameters and long/short option flags.
 
 For example, defining a Runfile that responds to 
 
-	run watch style.css --verbose --all
+  run watch style.css --verbose --all
 
 is done like this:
 
 ```ruby
 usage  "watch <file> [--verbose --all]"
 action :watch do |args|
-	say "Watching #{args['<file>']}"
-	say "Verbosity: High" if args['--verbose']
-	# your code here
+  say "Watching #{args['<file>']}"
+  say "Verbosity: High" if args['--verbose']
+  # your code here
 end
 ```
 
@@ -88,7 +88,7 @@ option "--color", "Use colored output"
 
 The generated docopt will look like this:
 
-```		
+```   
 $ run -h
 Runfile 0.0.0
 

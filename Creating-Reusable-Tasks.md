@@ -48,7 +48,7 @@ content in it.
 # include our common tasks file
 require_relative "tasks"
 
-name    "My Runfile"
+title   "My Runfile"
 summary "A sample Runfile"
 version "0.1.0"
 
