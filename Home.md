@@ -10,8 +10,13 @@ What is Runfile and how to use it.
 #### [[Runfile Command Reference]]  
 
 An extensive description explaining how to construct your Runfile.  
-Jump directly to: [[Defining Program Details]] | [[Defining Program Actions]] |
-[[Output Commands]] | [[Execution Commands]] | [[Misc Commands]]
+Jump directly to: 
+
+- [[Defining Program Details]] 
+- [[Defining Program Actions]]
+- [[Output Commands]]
+- [[Execution Commands]]
+- [[Misc Commands]]
 
 ---
 
