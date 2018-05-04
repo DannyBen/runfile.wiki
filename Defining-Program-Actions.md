@@ -45,17 +45,19 @@ This command is optional if the action does not have any arguments.
 
 __Examples:__
 
-  usage "command"        # The next action (:command) has no 
-                               # arguments (optional in this case)
+```
+usage "command"              # The next action (:command) has no 
+                             # arguments (optional in this case)
 
-  usage "greet <name>"         # The next action (:greet) has one
-                               # require argument, called 'name'
+usage "greet <name>"         # The next action (:greet) has one
+                             # require argument, called 'name'
 
-  usage "run [--fast --slow]"  # The next action (:run) has two 
-                               # optional flags.
-  
-  usage false                  # Disable usage pattern for the next 
-                               # action.
+usage "run [--fast --slow]"  # The next action (:run) has two 
+                             # optional flags.
+
+usage false                  # Disable usage pattern for the next 
+                             # action.
+```
 
 
 ### `help <string>`
@@ -85,8 +87,10 @@ This command is optional unless the `usage` pattern may be ambiguous.
 
 __Examples:__
 
-  option "-c --color", "Show message with a color"
-  option "--force", "Force delete", "Delete Options"
+```
+option "-c --color", "Show message with a color"
+option "--force", "Force delete", "Delete Options"
+```
 
 
 ### `example string`
@@ -104,8 +108,10 @@ This command is optional.
 
 __Examples:__
 
-  example "copy source.txt dest.txt --force"
-  example "copy source.txt --here"
+```
+example "copy source.txt dest.txt --force"
+example "copy source.txt --here"
+```
 
 
 ### `action :<name> [, :<alias>] { <block> }`
