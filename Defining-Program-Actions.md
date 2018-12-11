@@ -7,10 +7,11 @@
 ```ruby
 # --- Action Definition
 
-usage   "server [--background]"
+usage   "server PORT [--background]"
 help    "Start the server, optionally in the background"
 option  "-b --background", "Start in the background"
-example "server -b"
+param   "PORT", "Server port to listen on"
+example "server 3000 -b"
 action  :server do |args|
   # ... action code here
 end
@@ -90,6 +91,27 @@ __Examples:__
 ```
 option "-c --color", "Show message with a color"
 option "--force", "Force delete", "Delete Options"
+```
+
+
+### `param <string>, <description> [, <label>]`
+
+Specify the help information for any of the positional parameters.
+This is purely decorative and has no impact on the operation of the Runfile.
+
+Normally, the help message for all parameters appear under the `Parameters:`
+caption. If you provide the third `<label>` argument, it will appear 
+under a different caption.
+
+See Also: [Parameters Example](https://github.com/DannyBen/runfile/blob/master/examples/u_params/Runfile)
+
+This command is optional.
+
+__Examples:__
+
+```
+param "PORT", "Server port to listen to"
+param "SOURCE", "File to copy", "Copy Options"
 ```
 
 
